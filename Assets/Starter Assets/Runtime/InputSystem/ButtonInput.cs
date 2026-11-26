@@ -100,6 +100,15 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PressSpace"",
+                    ""type"": ""Button"",
+                    ""id"": ""66b870fa-fd4e-43c4-ae75-02d0b9174059"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -113,6 +122,17 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
                     ""action"": ""PressEnterKeySender"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""67913ce6-6ee7-41c2-b08a-d1b923948e38"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PressSpace"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -122,6 +142,7 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_PressEnterKeySender = m_Player.FindAction("PressEnterKeySender", throwIfNotFound: true);
+        m_Player_PressSpace = m_Player.FindAction("PressSpace", throwIfNotFound: true);
     }
 
     ~@ButtonInput()
@@ -203,6 +224,7 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
     private readonly InputAction m_Player_PressEnterKeySender;
+    private readonly InputAction m_Player_PressSpace;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -218,6 +240,10 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/PressEnterKeySender".
         /// </summary>
         public InputAction @PressEnterKeySender => m_Wrapper.m_Player_PressEnterKeySender;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/PressSpace".
+        /// </summary>
+        public InputAction @PressSpace => m_Wrapper.m_Player_PressSpace;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -247,6 +273,9 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
             @PressEnterKeySender.started += instance.OnPressEnterKeySender;
             @PressEnterKeySender.performed += instance.OnPressEnterKeySender;
             @PressEnterKeySender.canceled += instance.OnPressEnterKeySender;
+            @PressSpace.started += instance.OnPressSpace;
+            @PressSpace.performed += instance.OnPressSpace;
+            @PressSpace.canceled += instance.OnPressSpace;
         }
 
         /// <summary>
@@ -261,6 +290,9 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
             @PressEnterKeySender.started -= instance.OnPressEnterKeySender;
             @PressEnterKeySender.performed -= instance.OnPressEnterKeySender;
             @PressEnterKeySender.canceled -= instance.OnPressEnterKeySender;
+            @PressSpace.started -= instance.OnPressSpace;
+            @PressSpace.performed -= instance.OnPressSpace;
+            @PressSpace.canceled -= instance.OnPressSpace;
         }
 
         /// <summary>
@@ -308,5 +340,12 @@ public partial class @ButtonInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPressEnterKeySender(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PressSpace" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPressSpace(InputAction.CallbackContext context);
     }
 }

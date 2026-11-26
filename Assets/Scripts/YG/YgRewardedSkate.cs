@@ -5,7 +5,7 @@ public class YgRewardedSkate : MonoBehaviour
 {
     public enum SkateBoardReward
     {
-        Skate1, Skate2, Skate3, Skate4, Skate5, Skate6, Skate7, Skate8, Skate9, Skate10,
+        Skate1, Skate2, Skate3, Skate4, Skate5, Skate6, Skate7, Skate8, Skate9, Skate10, JetPack
     }
 
     public SkateBoardReward Skate;
@@ -58,13 +58,17 @@ public class YgRewardedSkate : MonoBehaviour
                     case SkateBoardReward.Skate10:
                         YG2.RewardedAdvShow("Skate10");
                         break;
+                    case SkateBoardReward.JetPack:
+                        YG2.RewardedAdvShow("Jetpack");
+                        break;
+                        
                 }                   
                 
             }
             
         }
 
-        Debug.Log("OnRewarded state " + Skate);
+        
 
     }
 }

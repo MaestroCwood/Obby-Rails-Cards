@@ -1,6 +1,4 @@
-﻿
-using TMPro;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
@@ -14,53 +12,70 @@ public class AssetReferenceAudioClip : AssetReferenceT<AudioClip>
 
 public class MusicLoader : MonoBehaviour
 {
-    [SerializeField] AudioSource musicSource;
+    [Header("Audio")]
+    [SerializeField] private AudioSource musicSource;
 
-    [SerializeField] AssetReferenceAudioClip assetMusicBg;
-    
-    // [SerializeField] TextMeshProUGUI textLog;
+    [Header("Music List")]
+    [SerializeField] private AssetReferenceAudioClip[] assetsMusicBg;
+
+    private int currentTrackIndex = -1;
 
     private void Start()
     {
-        //Log("Start!");
-        assetMusicBg.LoadAssetAsync().Completed += MusicLoader_Completed1;
-      
-        //Log("Subscribe!");
-    }
-
-    private void MusicLoader_Completed1(AsyncOperationHandle<AudioClip> handle)
-    {
-        musicSource.clip = handle.Result;
-        musicSource.Play();
-    }
-
-    private void MusicLoader_Completed(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle<AudioClip> clip)
-    {
-        // Log("OnMusicLoader_Completed");
-
-        // ✅ ПРОВЕРЯЕМ СТАТУС И РЕЗУЛЬТАТ:
-        if (clip.Status == AsyncOperationStatus.Succeeded && clip.Result != null)
+        if (assetsMusicBg.Length == 0)
         {
-            musicSource.clip = clip.Result;
+            Debug.LogWarning("Music list is empty!");
+            return;
+        }
 
-            //Log("✅ Play!");
+        // случайный первый трек
+        currentTrackIndex = Random.Range(0, assetsMusicBg.Length);
+
+        LoadAndPlayTrack(currentTrackIndex);
+    }
+
+    private void Update()
+    {
+        // когда музыка закончилась
+        if (!musicSource.isPlaying && musicSource.clip != null)
+        {
+            PlayNextTrack();
+        }
+    }
+
+    private void PlayNextTrack()
+    {
+        currentTrackIndex++;
+
+        // по кругу
+        if (currentTrackIndex >= assetsMusicBg.Length)
+        {
+            currentTrackIndex = 0;
+        }
+
+        LoadAndPlayTrack(currentTrackIndex);
+    }
+
+    private void LoadAndPlayTrack(int index)
+    {
+        assetsMusicBg[index]
+            .LoadAssetAsync()
+            .Completed += OnTrackLoaded;
+    }
+
+    private void OnTrackLoaded(AsyncOperationHandle<AudioClip> handle)
+    {
+        if (handle.Status == AsyncOperationStatus.Succeeded &&
+            handle.Result != null)
+        {
+            musicSource.clip = handle.Result;
+            musicSource.Play();
+
+            Debug.Log("Now playing: " + handle.Result.name);
         }
         else
         {
-            string error = clip.OperationException?.Message ?? "Unknown error";
-            //   Log($"❌ Failed to load music: {error}");
-
-            // Опционально: пробуем воспроизвести дефолтный звук или молчим
-            // musicSource.clip = fallbackClip;
+            Debug.LogError("Failed load music!");
         }
     }
-
-
-
-
-
-    //void Log(string msg)
-    //{
-    //    textLog.text = msg;
-    //}
 }

@@ -350,7 +350,7 @@ namespace SuperHorizon.EnemyNPCai
             if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 3f, NavMesh.AllAreas))
             {
                 agent.SetDestination(hit.position);
-                Debug.Log("🔄 [AIController] Path blocked – repositioning...");
+                Debug.Log(" [AIController] Path blocked – repositioning...");
             }
         }
 

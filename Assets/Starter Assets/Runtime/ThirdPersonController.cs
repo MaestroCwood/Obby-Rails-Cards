@@ -410,7 +410,20 @@ namespace StarterAssets
                 
             }
         }
+        public void AddVerticalForce(float force)
+        {
+            _verticalVelocity += force * Time.deltaTime;
 
+            if (_verticalVelocity > _terminalVelocity)
+            {
+                _verticalVelocity = _terminalVelocity;
+            }
+
+            if (_hasAnimator)
+            {
+                _animator.SetBool(_animIDFreeFall, false);
+            }
+        }
         public void Teleport(Vector3 position)
         {
             _controller.enabled = false;

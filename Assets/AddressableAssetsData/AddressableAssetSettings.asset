@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: d608b1a080c463549a1cef1b3a0bfd08
   m_currentHash:
     serializedVersion: 2
-    Hash: eade92193627eac15752490cfce1da1a
+    Hash: f7a41181e91f641465ddf7d2cf74ac21
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -91,7 +91,7 @@ MonoBehaviour:
       - m_Id: 50f586eb8ef5649449826c36ca6df1a5
         m_Value: 'ServerData/[BuildTarget]'
       - m_Id: ae7728ef4a7a39a41949f3ebd28cf3c6
-        m_Value: https://pixelartick.ru/addressables/Brainrot/WebGL/
+        m_Value: 'https://pub-04870cc7e1c54cdeb276f62a9f8cee37.r2.dev/Brainrot/[BuildTarget]'
       - m_Id: d0e259973a1fc4340ba4ef134136fbe8
         m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
     m_ProfileEntryNames:

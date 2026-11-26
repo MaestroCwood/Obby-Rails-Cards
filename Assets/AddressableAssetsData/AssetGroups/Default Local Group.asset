@@ -15,8 +15,18 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: d608b1a080c463549a1cef1b3a0bfd08
   m_SerializeEntries:
+  - m_GUID: 03c737eefc3a1e640b3846873b62df58
+    m_Address: Assets/_Project/Sounds/Music/Bombordilo Remix.MP3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2df307a7b007ec945bf4a53a74c15dd9
     m_Address: (BOMBORDILO... CROCODILO!)
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52e06820c6fbe4c4c904b080945139c3
+    m_Address: "Assets/_Project/Sounds/Music/Nakol \u2014 Bombardiro Crocodilo (www.lightaudio.ru).mp3"
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
